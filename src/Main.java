@@ -1,104 +1,59 @@
 import java.time.LocalDateTime;
-import java.util.*;
+import java.util.ArrayList;
 public class Main {
-    public static void main(String[] args){
-        String name;
-        String location;
-        String choice;
-        String sport;
+    public static void main(String[] args) {
+
         ArrayList<Event> events = new ArrayList<>();
-        Scanner input = new Scanner(System.in);
-        Event obj = null;
 
-        while(true) {
-            System.out.print("Enter name of the event: ");
-            name = input.nextLine();
-            System.out.print("Enter location of the event: ");
-            location = input.nextLine();
-            System.out.print("Enter year: ");
-            int year = input.nextInt();
-            System.out.print("Enter month: ");
-            int month = input.nextInt();
-            System.out.print("Enter day: ");
-            int day = input.nextInt();
-            System.out.print("Enter hour (24h): ");
-            int hour = input.nextInt();
-            System.out.print("Enter minute: ");
-            int minute = input.nextInt();
-            System.out.print("Enter duration in minutes: ");
-            int duration = input.nextInt();
-            input.nextLine();
-            LocalDateTime time = LocalDateTime.of(year, month, day, hour, minute);
-            System.out.print("Choose type of event (Guest Speaker, Sports, Concert, Party, Recruitment): ");
-            choice = input.nextLine().toLowerCase().trim().replace(" ", "");
-            EventType type = EventType.valueOf(choice.toUpperCase());
+        // Guest speaker
+        events.add(new GuestSpeaker(
+                "Research Festival: Exploring New Horizons", "The hive, Ashesi University",
+                LocalDateTime.of(2025, 11, 10, 9, 0), 120,
+                "Dr. Patrick Awuah", "Panel discussion on innovation in Africa"));
 
-            if (type == EventType.GUESTSPEAKER) {
-                String speaker;
-                System.out.print("Enter name of the speaker: ");
-                speaker = input.nextLine().toLowerCase().trim();
-                System.out.print("Enter summary of the talk: ");
-                String summary = input.nextLine();
-                obj = new GuestSpeaker(name, location, time, duration, speaker, summary);
-            } else if (type == EventType.SPORTS) {
-                System.out.print("Choose type of Sport ( Football, Volleyball, Tennis, etc): ");
-                sport = input.nextLine();
-                String team1;
-                String team2;
-                System.out.print("Enter name of team 1: ");
-                team1 = input.nextLine().toLowerCase().trim();
-                System.out.print("Enter name of team 2: ");
-                team2 = input.nextLine().toLowerCase().trim();
-                obj = new Sports(name, location, time, duration, sport, team1, team2);
-            } else if (type == EventType.CONCERT) {
-                String performer;
-                String booking;
-                System.out.print("Enter name of performer: ");
-                performer = input.nextLine();
-                System.out.print("Enter the booking link: ");
-                booking = input.nextLine();
-                obj = new Concert(name, location, time, duration, performer, booking);
-            } else if (type == EventType.PARTY) {
-                String host;
-                String dj;
-                String theme;
-                String dressCode;
-                System.out.print("Enter name of the host: ");
-                host = input.nextLine();
-                System.out.print("Enter names of Djs: ");
-                dj = input.nextLine();
-                System.out.print("Enter the theme of the party: ");
-                theme = input.nextLine();
-                System.out.print("Enter the dress code of the party: ");
-                dressCode = input.nextLine();
-                obj = new Party(name, location, time, duration, host, dj, theme, dressCode);
-            } else if (type == EventType.RECRUITMENT) {
-                String company;
-                String position;
-                String requirements;
-                String description;
-                System.out.print("Enter name of the company: ");
-                company = input.nextLine();
-                System.out.print("Enter position available: ");
-                position = input.nextLine();
-                System.out.print("Enter requirements: ");
-                requirements = input.nextLine();
-                System.out.print("Enter description: ");
-                description = input.nextLine();
-                obj = new Recruitment(name, location, time, duration, company, position, requirements, description);
-            } else {
-                System.out.println("Invalid Type of Event");
-            }
-            events.add(obj);
-            System.out.print("Do you want to add another event? (1.yes, 2.no): ");
-            int a = input.nextInt();
-            if (a == 2) {
-                break;
-            }
-        }
-        System.out.println("Current Events Entered:");
-        for (Event i : events) {
-            System.out.println(i);
+        events.add(new GuestSpeaker("The Integrity Talk", "RB 100, Ashesi University",
+                LocalDateTime.of(2025, 11, 6, 16, 30), 90,
+                "Not communicated", "Join us for an inspiring conversation on the practicality of ethics in the working world —" +
+                " and explore how ethical decision-making shapes careers, drives meaningful change, and ensures that “doing good” " +
+                "truly creates lasting impact. The Integrity Talk series features Carl Manlan, an economist, development practitioner," +
+                " and Vice President of Social Impact for VISA Central and Eastern Europe, Middle East, and Africa."));
+
+        //Sports
+        events.add(new Sports("Ashesi Eagles vs Legon Lions Friendly Match", "Stadium Field, Ashesi University",
+                LocalDateTime.of(2025, 11, 22, 16, 0), 90, "Football",
+                "Ashesi Eagles", "Legon Lions"));
+
+        events.add(new Sports("Interclass-Ashesi Basketball Tournament Finals", "Basketball court, Ashesi University",
+                LocalDateTime.of(2025, 11, 23, 15, 0),
+                60, "Basketball", "2028", "2016"));
+
+        //Concert
+        events.add(new Concert("Ashesi Homecoming Concert: Sound of Africa", "Archer Cornfield Courtyard",
+                LocalDateTime.of(2025, 11, 29, 19, 0), 180, "Ashesi choir", "N/A"));
+
+        events.add(new Concert("ASC Campus Night", "basketball court", LocalDateTime.of(2025, 12, 1, 20, 0),
+                360, "All students", "N/A"));
+
+        //Party
+        events.add(new Party("UBORA", "Combos and Casa, East Legon Hills, Accra", LocalDateTime.of(2025, 11,
+                30, 20, 0), 240, "Student Council", "Not stated", "Classy", "Classy"));
+
+        events.add(new Party("Christmas Celebration", "Archer Cornfield  Courtyard, Ashesi University", LocalDateTime.of(2025,
+                12, 5, 15, 0), 180, "Ashesi university", "N/A", "Winter Wonderland",
+                "N/A"));
+
+        //Recruitment
+        events.add(new Recruitment("Career fair 2026", "Ashesi University", LocalDateTime.of(2026, 3, 3,
+                10, 0), 180, "N/A", "All kinds", "Depends", "N/A"));
+
+        events.add(new Recruitment("Finance & Consulting Career Fair", "Conference Hall B", LocalDateTime.of(2025,
+                12, 4, 11, 0), 120, "Global Finance Ltd.", "Finance Analyst",
+                "Degree in Finance/Economics/Business administration", "N/A"));
+
+        //Displaying all events
+        for (Event e : events) {
+            System.out.println(e);
+            System.out.println();
         }
     }
 }
